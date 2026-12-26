@@ -15,6 +15,5 @@ Perhaps use a more descriptive name when you "go install" it on your own machine
 Install as binary:
 -----------------
 
-$ go install cmdtool.go
+$  go install github.com/kurtcoke/goexifgps/cmd/cmdtool
 
-$ sudo cp $GOBIN/cmdtool /usr/bin
