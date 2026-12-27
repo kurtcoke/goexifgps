@@ -1,10 +1,9 @@
 package goexifgps
 
 import (
-	"log"
 	"github.com/rwcarlsen/goexif/exif"
-	)
-
+	"log"
+)
 
 func DecodeGPS(ExifData *exif.Exif) (string, error) {
 	// (string,error)
@@ -12,7 +11,7 @@ func DecodeGPS(ExifData *exif.Exif) (string, error) {
 	//F, err := GetGPS(ExifData)
 
 	if err != nil {
-          log.Fatal(err)	
+		log.Fatal(err)
 	}
 
 	//Latitude := RefFormat(F.LatRef, F.Lat)
