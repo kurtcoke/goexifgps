@@ -1,2 +1,3 @@
-#!/bin/bash
-cat ../testdata/_JEF018993_sm.jpg | go run cmdtool.go
+#!/usr/bin/env bash
+
+cat ../../testdata/_JEF018993_sm.jpg | $GOPATH/bin/cmdtool
