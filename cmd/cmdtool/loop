@@ -1,7 +1,8 @@
 #!/bin/bash
 # Runs command line tool on all the jpeg files in testdata/ 
-FILES=../testdata/*.jpg
+FILES="../../testdata/*.jpg"
 for f in $FILES
 do
-  cat $f | cmdtool 2> /dev/null
+  #echo $f
+  cat $f | $GOPATH/bin/cmdtool 2> /dev/null
 done

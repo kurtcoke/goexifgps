@@ -1,7 +1,5 @@
 package goexifgps
 
-// Author : kurtcc on github
-// This will be called parse.go
 import (
 	"github.com/rwcarlsen/goexif/exif"
 	"github.com/rwcarlsen/goexif/tiff"
@@ -13,14 +11,10 @@ type Exif struct {
 
 	main map[FieldName]*tiff.Tag
 }
+
 type FieldName string
 
-type GeoFields struct {
-	LatRef, LongRef string
-	Lat, Long       float32
-}
-
-//Opens using filename and does exif.Decode
+// Opens using filename and does exif.Decode
 // filename will be known if it is passed as flag via commandline.
 func OpenClose(filename string) (*exif.Exif, error) {
 	f, err := os.Open(filename)
@@ -34,45 +28,4 @@ func OpenClose(filename string) (*exif.Exif, error) {
 	}
 	return ExifData, nil
 
-}
-
-// Returns pointer to struct GeoFields 
-// can easily be accessed E.Lat, E.Long etc       
-func GetGPS(E *exif.Exif) (*GeoFields, error) {
-
-	F := new(GeoFields)
-
-	LatVal, err := E.Get("GPSLatitude")
-	if err != nil {
-		return nil, err
-	}
-	F.Lat = FormatGPS(LatVal)
-
-
-	LongVal, err := E.Get("GPSLongitude")
-	if err != nil {
-		return nil, err
-	}
-	F.Long = FormatGPS(LongVal)
-
-
-//Need to add more comments. Would help
-	LatRefVal, err := E.Get("GPSLatitudeRef") //Lat and LatRef
-	if err != nil {
-		return nil, err
-	}
-	F.LatRef = LatRefVal.String()
-
-
-	LongRefVal, err := E.Get("GPSLongitudeRef")
-	if err != nil {
-		return nil, err
-	}
-	
-	F.LongRef = LongRefVal.String()
-
-
-	// *** Longitude
-
-	return F, nil
 }
